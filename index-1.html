@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CMDHOME.COM - Internet Cepat & Stabil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#2563eb;
+  --secondary:#7c3aed;
+  --dark:#0f172a;
+  --light:#f8fafc;
+  --success:#22c55e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0b1020;
+  color:#fff;
+  overflow-x:hidden;
+}
+.hero{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.35), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(124,58,237,.35), transparent 35%),
+    linear-gradient(135deg,#0b1020,#111827);
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.container{width:100%;max-width:1200px;margin:auto;padding:0 20px}
+nav{
+  position:fixed;top:0;left:0;width:100%;
+  backdrop-filter:blur(12px);
+  background:rgba(15,23,42,.55);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  z-index:1000;
+}
+.nav-inner{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 20px;max-width:1200px;margin:auto;
+}
+.logo{font-size:24px;font-weight:800;letter-spacing:1px}
+.logo span{color:#60a5fa}
+.hero-content{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+  align-items:center;
+}
+@media(max-width:900px){
+  .hero-content{grid-template-columns:1fr;text-align:center}
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  margin-bottom:20px;font-size:14px
+}
+h1{
+  font-size:clamp(38px,7vw,72px);
+  line-height:1.05;
+  margin-bottom:20px;
+}
+h1 span{
+  background:linear-gradient(90deg,#60a5fa,#a78bfa);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p{
+  font-size:18px;
+  color:#cbd5e1;
+  margin-bottom:30px;
+  max-width:560px;
+}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.btns{justify-content:center}}
+.btn{
+  padding:14px 22px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:600;
+  transition:.25s;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;
+  box-shadow:0 10px 30px rgba(37,99,235,.35);
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-outline{
+  border:1px solid rgba(255,255,255,.2);
+  color:#fff;
+  background:rgba(255,255,255,.05);
+}
+.hero-card{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:28px;
+  padding:28px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.speed{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08)
+}
+.speed:last-child{border-bottom:none}
+.speed strong{font-size:18px}
+.price{font-weight:700;color:#60a5fa}
+.section{
+  padding:90px 0;
+  background:#f8fafc;
+  color:#0f172a;
+}
+.section.dark{
+  background:#0f172a;
+  color:#fff;
+}
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+}
+.section-title h2{
+  font-size:42px;
+  margin-bottom:12px;
+}
+.section-title p{
+  color:#64748b;
+  max-width:650px;
+  margin:auto;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{
+  background:#fff;
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 10px 30px rgba(15,23,42,.08);
+  transition:.25s;
+}
+.card:hover{transform:translateY(-6px)}
+.icon{
+  width:58px;height:58px;border-radius:16px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:18px;font-size:26px;color:#fff;
+}
+.packages{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+@media(max-width:900px){.packages{grid-template-columns:1fr}}
+.package{
+  background:#111827;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:28px;
+  padding:30px;
+  position:relative;
+}
+.package.popular{
+  border:2px solid #60a5fa;
+  transform:translateY(-8px);
+}
+.tag{
+  position:absolute;top:16px;right:16px;
+  background:#60a5fa;color:#0f172a;
+  padding:6px 12px;border-radius:999px;
+  font-size:12px;font-weight:700;
+}
+.package h3{font-size:30px;margin-bottom:8px}
+.package .big{font-size:40px;font-weight:800;margin:14px 0}
+.package ul{list-style:none;margin:24px 0}
+.package li{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;color:#cbd5e1;
+}
+.package li::before{
+  content:"✓";
+  color:#22c55e;
+  font-weight:700;
+}
+.whatsapp{
+  position:fixed;
+  right:20px;bottom:20px;
+  width:62px;height:62px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;text-decoration:none;
+  box-shadow:0 10px 25px rgba(37,211,102,.45);
+  z-index:1000;
+}
+.cta{
+  text-align:center;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  padding:70px 20px;
+  border-radius:32px;
+  color:#fff;
+}
+footer{
+  padding:30px 0;
+  text-align:center;
+  color:#94a3b8;
+  background:#020617;
+}
+.fade{
+  opacity:0;
+  transform:translateY(20px);
+  transition:.6s ease;
+}
+.fade.show{
+  opacity:1;
+  transform:none;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">CMD<span>HOME</span>.COM</div>
+    <a href="https://wa.me/6281328821995" class="btn btn-outline">WhatsApp</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div>
+        <div class="badge">🚀 Internet Fiber Optic Modern</div>
+        <h1>Internet <span>Cepat & Stabil</span> untuk Rumah Anda</h1>
+        <p>Streaming lancar, game tanpa lag, dan kerja dari rumah lebih nyaman. Gratis pemasangan untuk pelanggan baru di area layanan CMDHOME.COM.</p>
+        <div class="btns">
+          <a href="https://wa.me/6281328821995" class="btn btn-primary">💬 Daftar Sekarang</a>
+          <a href="#paket" class="btn btn-outline">Lihat Paket</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3 style="font-size:26px;margin-bottom:10px">Paket Internet</h3>
+        <div class="speed">
+          <div>
+            <strong>20 Mbps</strong>
+            <div style="color:#94a3b8">Cocok untuk keluarga kecil</div>
+          </div>
+          <div class="price">Rp100.000</div>
+        </div>
+        <div class="speed">
+          <div>
+            <strong>50 Mbps</strong>
+            <div style="color:#94a3b8">Streaming & WFH lancar</div>
+          </div>
+          <div class="price">Rp165.000</div>
+        </div>
+        <div class="speed">
+          <div>
+            <strong>100 Mbps</strong>
+            <div style="color:#94a3b8">Gaming & multi perangkat</div>
+          </div>
+          <div class="price">Rp250.000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Kenapa Pilih CMDHOME?</h2>
+      <p>Kami menghadirkan koneksi internet yang stabil, cepat, dan siap mendukung aktivitas harian Anda.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card fade">
+        <div class="icon">⚡</div>
+        <h3>Internet Cepat</h3>
+        <p>Kecepatan stabil untuk streaming, meeting online, dan gaming tanpa hambatan.</p>
+      </div>
+
+      <div class="card fade">
+        <div class="icon">📶</div>
+        <h3>Fiber Optic</h3>
+        <p>Teknologi jaringan modern dengan koneksi lebih stabil dibanding internet biasa.</p>
+      </div>
+
+      <div class="card fade">
+        <div class="icon">🛠️</div>
+        <h3>Gratis Pemasangan</h3>
+        <p>Pelanggan baru mendapatkan pemasangan gratis sesuai area layanan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="paket">
+  <div class="container">
+    <div class="section-title">
+      <h2>Pilih Paket Terbaik</h2>
+      <p style="color:#cbd5e1">Harga terjangkau dengan kualitas jaringan yang stabil.</p>
+    </div>
+
+    <div class="packages">
+      <div class="package fade">
+        <h3>20 Mbps</h3>
+        <div class="big">Rp100.000</div>
+        <div style="color:#94a3b8">per bulan</div>
+        <ul>
+          <li>Streaming HD</li>
+          <li>Belajar online</li>
+          <li>3-5 perangkat</li>
+        </ul>
+        <a href="https://wa.me/6281328821995" class="btn btn-primary" style="width:100%;justify-content:center">Pilih Paket</a>
+      </div>
+
+      <div class="package popular fade">
+        <div class="tag">POPULER</div>
+        <h3>50 Mbps</h3>
+        <div class="big">Rp165.000</div>
+        <div style="color:#94a3b8">per bulan</div>
+        <ul>
+          <li>Streaming 4K</li>
+          <li>WFH & Meeting</li>
+          <li>5-10 perangkat</li>
+        </ul>
+        <a href="https://wa.me/6281328821995" class="btn btn-primary" style="width:100%;justify-content:center">Pilih Paket</a>
+      </div>
+
+      <div class="package fade">
+        <h3>100 Mbps</h3>
+        <div class="big">Rp250.000</div>
+        <div style="color:#94a3b8">per bulan</div>
+        <ul>
+          <li>Gaming stabil</li>
+          <li>Streaming multi TV</li>
+          <li>10+ perangkat</li>
+        </ul>
+        <a href="https://wa.me/6281328821995" class="btn btn-primary" style="width:100%;justify-content:center">Pilih Paket</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <h2 style="font-size:42px;margin-bottom:14px">Siap Pasang Internet?</h2>
+      <p style="font-size:18px;opacity:.95;margin-bottom:28px">Hubungi kami sekarang dan nikmati pemasangan gratis untuk pelanggan baru.</p>
+      <a href="https://wa.me/6281328821995" class="btn" style="background:#fff;color:#0f172a;font-weight:700">📞 0813-2882-1995</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 CMDHOME.COM — Internet Cepat & Stabil untuk Rumah Anda
+  </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/6281328821995" title="WhatsApp">💬</a>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
